@@ -70,7 +70,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= '2026-08-01'
   AND date <  '2026-09-01'
-  AND project != '190'           -- tables.demo.gaming_activity.where
+  AND project != 'D99'           -- tables.demo.gaming_activity.where
 GROUP BY brand
 ```
 

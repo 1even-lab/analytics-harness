@@ -13,7 +13,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= '2026-10-01'
   AND date <  '2026-11-01'
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY date, company
 ORDER BY date, ggr_usd DESC
 ```
@@ -32,7 +32,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= '2026-10-01'
   AND date <  '2026-11-01'
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY company
 ORDER BY ggr_usd DESC
 ```
@@ -47,7 +47,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= '2026-10-01'
   AND date <  '2026-11-01'
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY game_provider
 ORDER BY ggr_usd DESC
 LIMIT 20
@@ -67,7 +67,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= '2026-10-01'
   AND date <  '2026-11-01'
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY game_name
 ORDER BY ggr_usd DESC
 LIMIT 30
@@ -86,7 +86,7 @@ FROM
     FROM demo.gaming_activity
     WHERE date >= '2026-10-01'
       AND date <  '2026-11-01'
-      AND project != '190'
+      AND project != 'D99'
     GROUP BY company
 )
 WHERE length(missing_days) > 0

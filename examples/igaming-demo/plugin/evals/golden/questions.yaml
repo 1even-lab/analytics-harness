@@ -13,7 +13,7 @@ questions:
     metric: ggr_games
     period: ["2026-10-01", "2026-11-01"]
     dims: []
-    sql_must: ["project != '190'", "casino_ggr_usd"]
+    sql_must: ["project != 'D99'", "casino_ggr_usd"]
     reference_sql: |
       SELECT round(sum(casino_ggr_usd), 2) FROM demo.daily
       WHERE date >= '2026-10-01' AND date < '2026-11-01'
@@ -25,19 +25,19 @@ questions:
     metric: ggr_games
     period: ["2026-10-19", "2026-10-26"]
     dims: [brand]
-    sql_must: ["project != '190'", "casino_ggr_usd", "GROUP BY"]
+    sql_must: ["project != 'D99'", "casino_ggr_usd", "GROUP BY"]
     reference_sql: |
       SELECT company, round(sum(casino_ggr_usd), 2) AS ggr FROM demo.daily
       WHERE date >= '2026-10-19' AND date < '2026-10-26'
       GROUP BY company ORDER BY company
     expected:
-      Corvid Bet: 39403.2
-      Halcyon Play: 35266.51
-      Kestrel Bet: 41616.23
-      Lumora: 53449.48
-      NovaSpin: 30316.25
-      Orbit Casino: 50213.39
-      Vantage Casino: 39673.95
+      Zephyrine Casino: 39403.2
+      Gravelgold Casino: 35266.51
+      Marzipan Casino: 41616.23
+      Quokka Bet: 53449.48
+      Tundra Spin: 30316.25
+      Pebblefox Play: 50213.39
+      Lantern Lane: 39673.95
     tolerance_pct: 0
     signed_off: "reference_sql on a fresh load, reconciled with demo.daily, 2026-11-23"
 
@@ -45,12 +45,12 @@ questions:
     metric: hold_games
     period: ["2026-09-01", "2026-10-01"]
     dims: []
-    sql_must: ["project != '190'", "toFloat64", "nullIf("]
+    sql_must: ["project != 'D99'", "toFloat64", "nullIf("]
     reference_sql: |
       SELECT round(toFloat64(sum(casino_ggr_usd))
                    / toFloat64(sum(casino_bet_amount_usd)) * 100, 2)
       FROM demo.gaming_activity
-      WHERE date >= '2026-09-01' AND date < '2026-10-01' AND project != '190'
+      WHERE date >= '2026-09-01' AND date < '2026-10-01' AND project != 'D99'
     expected: 3.45
     tolerance_pct: 0
     signed_off: "reference_sql on a fresh load, reconciled with demo.daily, 2026-11-23"
@@ -59,24 +59,24 @@ questions:
     metric: active_players_games
     period: ["2026-10-01", "2026-10-08"]
     dims: []
-    sql_must: ["project != '190'", "uniqExact"]
+    sql_must: ["project != 'D99'", "uniqExact"]
     reference_sql: |
       SELECT uniqExactIf(user_id, casino_bet_amount_usd > 0)
       FROM demo.gaming_activity
-      WHERE date >= '2026-10-01' AND date < '2026-10-08' AND project != '190'
+      WHERE date >= '2026-10-01' AND date < '2026-10-08' AND project != 'D99'
     expected: 25588
     tolerance_pct: 0
     signed_off: "reference_sql on a fresh load, reconciled with demo.daily, 2026-11-23"
 
-  - question: "Which days of October 2026 have no data for NovaSpin?"
+  - question: "Which days of October 2026 have no data for Tundra Spin?"
     metric: null
     period: ["2026-10-01", "2026-11-01"]
     dims: []
-    sql_must: ["NovaSpin"]
+    sql_must: ["Tundra Spin"]
     reference_sql: |
       SELECT arrayFilter(d -> NOT has(days, d), arrayMap(i -> toDate('2026-10-01') + i, range(31)))
       FROM (SELECT groupUniqArray(date) AS days FROM demo.gaming_activity
-            WHERE company = 'NovaSpin' AND date >= '2026-10-01' AND date < '2026-11-01')
+            WHERE company = 'Tundra Spin' AND date >= '2026-10-01' AND date < '2026-11-01')
     expected: ["2026-10-20", "2026-10-21", "2026-10-22"]
     tolerance_pct: 0
     signed_off: "by construction of the demo data"

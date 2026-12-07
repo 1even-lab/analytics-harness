@@ -3,9 +3,9 @@
 version: 1
 
 tables:
-  # Project 190 must never be part of the casino table's numbers (gaming-activity-analysis, rule 2).
+  # Project D99 must never be part of the casino table's numbers (gaming-activity-analysis, rule 2).
   demo.gaming_activity:
-    where: ["project != '190'"]
+    where: ["project != 'D99'"]
   # Casino GGR in daily is already adjusted; nothing to exclude.
   demo.daily:
     where: []

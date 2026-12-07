@@ -19,10 +19,10 @@ Money is in USD, `Decimal(18, 2)`: `casino_bet_amount_usd` (handle), `casino_win
 
 ## Mandatory adjustment (always apply)
 
-### Project `190` - exclude entirely
+### Project `D99` - exclude entirely
 
 ```sql
-WHERE project != '190'
+WHERE project != 'D99'
 ```
 
 In every sample, aggregate and metric over this table: the project is not part of the
@@ -32,11 +32,11 @@ business. `project` is a string code: compare it with strings. The rule is also 
 ## Fields with pitfalls
 
 - `game_provider` is **not 1:1 with the game**: one game shows up under provider aliases
-  (`Skyline Studio` / `Skyline` / `Undefined`), and the aggregator name `HubX` leaks into the
+  (`Quillwick Studio` / `Quillwick` / `Undefined`), and the aggregator name `Pondgate` leaks into the
   provider field. Never `GROUP BY` it in a game top; give it as a reference column
   (`groupUniqArray`). Provider rankings are approximate - say so.
 - The same `game_name` at different providers can be a different game (live tables such as
-  `Dragon Tiger Live`): if `providers` of a game has several values, check and say which.
+  `Fox & Hare Live`): if `providers` of a game has several values, check and say which.
 - Days with no rows for a brand are missing data, not zero activity.
 
 Everything else is in the column `COMMENT`s.
@@ -48,6 +48,6 @@ Ready-made queries with the adjustment applied - [references/queries.md](referen
 ## What to say in the answer
 
 1. That the mandatory methodology adjustment was applied - generically, **without the code**
-   `190`: it stays in SQL.
+   `D99`: it stays in SQL.
 2. That the table covers casino only; cross-product numbers come from `demo.daily`.
 3. Approximations (provider cuts) and gaps (missing days) - explicitly.

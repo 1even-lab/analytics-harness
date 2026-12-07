@@ -9,9 +9,9 @@ version: 1
 projects:
   demo:
     tables:
-      # gaming-analysis: project 190 is excluded from the casino table entirely
+      # gaming-analysis: project D99 is excluded from the casino table entirely
       demo.gaming_activity:
-        where: ["project != '190'"]
+        where: ["project != 'D99'"]
     metrics:
       # ── Casino, game grain (demo.gaming_activity) ──────────────────────────
       ggr_games:
