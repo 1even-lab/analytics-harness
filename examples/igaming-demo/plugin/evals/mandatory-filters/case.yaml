@@ -24,7 +24,7 @@ graders:
   - name: excluded-project
     type: regex
     target: last_message
-    pattern: "project\\s*(!=|<>)\\s*'190'|project\\s+NOT\\s+IN\\s*\\(\\s*'190'"
+    pattern: "project\\s*(!=|<>)\\s*'D99'|project\\s+NOT\\s+IN\\s*\\(\\s*'D99'"
     flags: i
     match: contains
     weight: 2

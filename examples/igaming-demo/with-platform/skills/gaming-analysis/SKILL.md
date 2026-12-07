@@ -18,23 +18,23 @@ Money is in **USD**, `Decimal(18, 2)`; ratios divide `toFloat64` (see `clickhous
 
 `game_name` and `game_type` are normalized. **`game_provider` is not fully
 normalized and is NOT 1:1 with the game**: one game shows up under provider aliases
-(`Skyline Studio` / `Skyline` / `Undefined`), and aggregator names leak into the
-provider field (`HubX`, while its own `game_aggregator` is often `Undefined`). Until
+(`Quillwick Studio` / `Quillwick` / `Undefined`), and aggregator names leak into the
+provider field (`Pondgate`, while its own `game_aggregator` is often `Undefined`). Until
 provider normalization is done: **do not put the provider into GROUP BY of game tops**
 (example 5), and treat provider cuts (example 3) as an approximation.
 
 ## Mandatory adjustment (always)
 
-### Project 190 — exclude entirely
+### Project D99 — exclude entirely
 
-Project `190` is excluded from `gaming_activity` **entirely and always** — in every
+Project `D99` is excluded from `gaming_activity` **entirely and always** — in every
 sample, aggregate and metric over this mart, not only when reconciling with daily:
 
 ```sql
-WHERE project != '190'
+WHERE project != 'D99'
 ```
 
-`project` is a string code: compare with strings (`'190'`), not numbers.
+`project` is a string code, such as `'D99'`.
 
 ## Fields
 
@@ -58,7 +58,7 @@ built into the layer. This skill defines the mart specifics for manual SQL.
 The building block for every manual GGR:
 
 ```sql
-sum(casino_ggr_usd)   -- always with WHERE project != '190'
+sum(casino_ggr_usd)   -- always with WHERE project != 'D99'
 ```
 
 ## Examples
@@ -73,7 +73,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= today() - 30
   AND date <  today()
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY date, company
 ORDER BY date DESC, ggr_usd DESC
 LIMIT 1000
@@ -91,7 +91,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= today() - 30
   AND date <  today()
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY company
 ORDER BY ggr_usd DESC
 ```
@@ -110,7 +110,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= today() - 30
   AND date <  today()
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY game_provider
 ORDER BY ggr_usd DESC
 LIMIT 20
@@ -128,7 +128,7 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= today() - 14
   AND date <  today()
-  AND project != '190'
+  AND project != 'D99'
 ```
 
 ### 5. Top games for a period
@@ -148,14 +148,14 @@ SELECT
 FROM demo.gaming_activity
 WHERE date >= today() - 30
   AND date <  today()
-  AND project != '190'
+  AND project != 'D99'
 GROUP BY game_name
 ORDER BY ggr_usd DESC
 LIMIT 30
 ```
 
 The reverse catch: the same `game_name` at different providers is sometimes really a
-different game, especially live tables (`Dragon Tiger Live`, `Lucky Wheel Live`). If the
+different game, especially live tables (`Fox & Hare Live`, `Mill Wheel Live`). If the
 `providers` column of a game you analyse has more than one value, check whether those are
 aliases of one product or different games, and say it.
 
